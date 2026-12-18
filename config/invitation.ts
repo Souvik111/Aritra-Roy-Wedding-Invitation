@@ -4,8 +4,8 @@ export const invitation = {
   names: {
     display: 'Aritra & Sudipta', monogram: 'A & S', bengali: 'অরিত্র রায় ও সুদীপ্তা মাঝি',
     people: [
-      { first: 'Aritra', full: 'Aritra Roy', nick: 'Abhi', photo: { src: '/images/aritra.webp', alt: '' } as Photo | null },
-      { first: 'Sudipta', full: 'Sudipta Majhi', nick: 'Rumpi', photo: { src: '/images/sudipta.webp', alt: '' } as Photo | null },
+      { first: 'Aritra', full: 'Aritra Roy', nick: 'Abhi', photo: { src: '/images/ari-left.webp', alt: '' } as Photo | null },
+      { first: 'Sudipta', full: 'Sudipta Majhi', nick: 'Rumpi', photo: { src: '/images/rumpi-right.webp', alt: '' } as Photo | null },
     ],
   },
   event: {
@@ -40,7 +40,7 @@ export const invitation = {
     gallery: [] as Photo[],
     audio: '/audio/engagement-theme.wav',
     corner: '/images/corner.webp', bottom: '/images/bottom.webp', divider: '/images/divider.webp',
-    branch: '/images/branch.webp', seal: '/images/seal.webp', envelope: '/images/envelope.webp',
+    branch: '/images/branch.webp', seal: '/images/ari-rumpi-seal.webp',
     flap: '/images/flap.webp', pocket: '/images/pocket.webp', rings: '/images/rings.webp',
     closingPortrait: '/images/engaged.webp',
   },

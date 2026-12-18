@@ -109,11 +109,10 @@ export function Opening({ audioAvailable }: { audioAvailable: boolean }) {
           <p lang="bn">{names.bengali}</p>
         </div>
         <button type="button" className="envelope" onClick={open} disabled={gate === 'opening'} aria-label="Open the envelope">
-          <Image className="envelope-closed" src={media.envelope} fill sizes="(max-width: 600px) 86vw, 500px" alt="" priority />
           <span className="envelope-paper" aria-hidden="true"><span>{names.monogram}</span><small>ENGAGEMENT INVITATION</small></span>
           <Image className="envelope-pocket" src={media.pocket} fill sizes="(max-width: 600px) 86vw, 500px" alt="" />
           <Image className="envelope-flap" src={media.flap} fill sizes="(max-width: 600px) 86vw, 500px" alt="" />
-          {gate === 'opening' && <Image className="envelope-seal" src={media.seal} width={88} height={88} alt=""/>}
+          <Image className="envelope-seal" src={media.seal} width={144} height={144} alt="" loading="eager"/>
         </button>
         <div className="opening-copy">
           <p>{copy.opening.en}</p><p lang="bn">{copy.opening.bn}</p>

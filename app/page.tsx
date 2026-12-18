@@ -146,7 +146,7 @@ export default async function Page() {
         <div className="closing-layout">
           <figure className="closing-portrait">
             <Image src={media.closingPortrait} width={1080} height={1440} sizes="(min-width: 960px) 390px, (max-width: 480px) 76vw, 350px" alt="Aritra and Sudipta beside a glowing Engaged sign"/>
-            <Image className="closing-seal" src={media.seal} width={64} height={64} alt={names.monogram}/>
+            <Image className="closing-seal" src={media.seal} width={82} height={82} alt="Ari &amp; Rumpi"/>
           </figure>
           <div>
             <Image className="closing-rings" src={media.rings} width={128} height={102} alt=""/>

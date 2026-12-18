@@ -46,11 +46,10 @@ body:has(.opening.is-closed) main { visibility: hidden; }
 .opening-heading [lang="bn"] { font-size: clamp(.81rem, 2vw, 1.08rem); color: var(--accent); }
 .envelope { position: relative; display: block; width: min(100%, 500px); aspect-ratio: 768 / 520; margin: .95rem auto 1rem; border: none; background: none; perspective: 850px; isolation: isolate; }
 .envelope img { object-fit: contain; transition: opacity .28s ease; }
-.envelope-closed { z-index: 4; }
-.envelope-pocket, .envelope-flap { opacity: 0; }
 .envelope-pocket { z-index: 2; }
 .envelope .envelope-flap { width: 98% !important; height: 77% !important; left: 1% !important; top: 3% !important; transform-origin: 50% 2%; z-index: 3; }
-.envelope-seal { position: absolute; width: 24%; height: auto; top: 42%; left: 38%; z-index: 5; animation: seal-release .44s ease-in both; pointer-events: none; }
+.envelope-seal { position: absolute; width: 28%; height: auto; top: 44%; left: 36%; z-index: 5; pointer-events: none; filter: drop-shadow(0 3px 3px #652e2240); }
+.opening.is-opening .envelope-seal { animation: seal-release .44s ease-in both; }
 .envelope-paper { position: absolute; z-index: 1; left: 16%; right: 16%; top: 31%; bottom: 15%; border: 1px solid var(--gold); background: var(--paper) var(--grain); display: grid; place-content: center; opacity: 0; box-shadow: inset 0 0 0 5px var(--paper), inset 0 0 0 6px var(--border); }
 .envelope-paper span { font-family: var(--script), cursive; font-size: clamp(1.5rem, 6vw, 4rem); color: var(--accent); }
 .envelope-paper small { letter-spacing: .18em; font-size: .6rem; }
@@ -61,13 +60,11 @@ body:has(.opening.is-closed) main { visibility: hidden; }
 .opening-options button { display: inline-flex; align-items: center; gap: .3rem; background: transparent; border: 0; color: inherit; min-height: 44px; }
 .opening-options button:not(:disabled):hover { text-decoration: underline; }
 .opening.is-opening { animation: gate-out 1.75s ease both; }
-.opening.is-opening .envelope-closed { opacity: 0; }
-.opening.is-opening .envelope-pocket { opacity: 1; }
-.opening.is-opening .envelope-flap { opacity: 1; animation: flap-open .9s .12s ease-in-out both; }
+.opening.is-opening .envelope-flap { animation: flap-open .9s .12s ease-in-out both; }
 .opening.is-opening .envelope-paper { animation: paper-rise 1.42s .22s cubic-bezier(.22,1,.36,1) both; }
 @keyframes gate-out { 0%, 70% { opacity: 1; } to { opacity: 0; } }
 @keyframes flap-open { 0% { transform: rotateX(0); } 100% { transform: rotateX(160deg); z-index: 0; } }
-@keyframes seal-release { 0%, 24% { opacity: .9; transform: scale(.87); } to { opacity: 0; transform: translate(18%, 28%) rotate(16deg); } }
+@keyframes seal-release { 0%, 24% { opacity: 1; transform: scale(1); } to { opacity: 0; transform: translate(18%, 28%) rotate(16deg); } }
 @keyframes paper-rise { 0% { opacity: 0; transform: translateY(12%); } 16% { opacity: 1; } 75% { opacity: 1; transform: translateY(-55%); } to { opacity: 0; transform: translateY(-65%) scale(1.35); } }
 .opening-petals { pointer-events: none; position: absolute; inset: 0; overflow: hidden; }
 .opening-petals i { position: absolute; top: 20%; left: 20%; width: 9px; height: 15px; border-radius: 80% 25% 80% 30%; background: var(--rose); opacity: .32; animation: drift 9s ease-in-out infinite alternate; }
@@ -153,7 +150,7 @@ body:not(:has(.opening)) .hero-portrait { animation-delay: .1s; }
 .countdown-message { margin-top: 1.5rem; font: 500 2.1rem var(--heading), Georgia, serif; }
 .couple-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: min(100%, 630px); gap: clamp(.7rem, 5vw, 4rem); margin: 2rem auto 1.4rem; }
 .person-portrait { position: relative; aspect-ratio: 4/5; overflow: hidden; border: 1px solid var(--gold); border-radius: 48% 48% 0 0 / 35% 35% 0 0; background: var(--secondary); }
-.person-photo { object-fit: cover; opacity: .1; transform: scaleX(-1); }
+.person-photo { object-fit: cover; object-position: center top; opacity: .1; }
 .person-initial span { position: relative; }
 .person-initial { height: 100%; display: grid; place-items: center; color: var(--accent); font: clamp(3rem, 11vw, 7rem) var(--script), cursive; background: var(--grain); }
 .person-branch { position: absolute; right: 4%; bottom: 2%; width: 45%; height: auto; }
