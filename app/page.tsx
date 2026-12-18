@@ -98,8 +98,11 @@ export default async function Page() {
             const photo = portraits[index];
             return <figure key={person.full}>
               <div className="person-portrait">
-                {photo ? <Image src={photo.src} alt={photo.alt} fill sizes="(max-width: 700px) 42vw, 280px" style={{ objectPosition: photo.position }}/> :
-                  <div className="person-initial" aria-hidden="true"><span>{person.first[0]}</span><Image src={media.branch} width={122} height={95} alt=""/></div>}
+                <div className="person-initial" aria-hidden="true">
+                  {photo && <Image className="person-photo" src={photo.src} alt="" fill sizes="(max-width: 700px) 42vw, 280px" style={{ objectPosition: photo.position }}/>}
+                  <span>{person.first[0]}</span>
+                  <Image className="person-branch" src={media.branch} width={122} height={95} alt=""/>
+                </div>
               </div>
               <figcaption><p>{person.full}</p><span>{person.nick}</span></figcaption>
             </figure>;
@@ -140,19 +143,25 @@ export default async function Page() {
 
       <footer className="section closing">
         <Corners/>
-        <Image className="alpana" src={media.alpana} width={230} height={230} alt=""/>
-        <Image className="closing-rings" src={media.rings} width={128} height={102} alt=""/>
-        <Heading text={copy.closing.heading}/>
-        <BilingualCopy words={copy.closing}/>
-        <p className="signature-intro">With love and happiness,</p>
-        <p className="signature">{names.display}</p>
-        <p className="nicknames">{names.people.map(person => person.nick).join(' & ')}</p>
-        <div className="closing-actions">
-          {features.sharing && <ShareInvitation canonical={invitation.canonical} title={names.display + ' — Engagement Invitation'} description={copy.share}/>}
-          {features.calendar && <CalendarActions googleUrl={googleCalendarUrl}/>}
-          <Directions/>
+        <div className="closing-layout">
+          <figure className="closing-portrait">
+            <Image src={media.closingPortrait} width={1080} height={1440} sizes="(min-width: 960px) 390px, (max-width: 480px) 76vw, 350px" alt="Aritra and Sudipta beside a glowing Engaged sign"/>
+            <Image className="closing-seal" src={media.seal} width={64} height={64} alt={names.monogram}/>
+          </figure>
+          <div>
+            <Image className="closing-rings" src={media.rings} width={128} height={102} alt=""/>
+            <Heading text={copy.closing.heading}/>
+            <BilingualCopy words={copy.closing}/>
+            <p className="signature-intro">With love and happiness,</p>
+            <p className="signature">{names.display}</p>
+            <p className="nicknames">{names.people.map(person => person.nick).join(' & ')}</p>
+            <div className="closing-actions">
+              {features.sharing && <ShareInvitation canonical={invitation.canonical} title={names.display + ' — Engagement Invitation'} description={copy.share}/>}
+              {features.calendar && <CalendarActions googleUrl={googleCalendarUrl}/>}
+              <Directions/>
+            </div>
+          </div>
         </div>
-        <Image className="closing-seal" src={media.seal} width={64} height={64} alt={names.monogram}/>
       </footer>
     </main>
     <InvitationMotion/>

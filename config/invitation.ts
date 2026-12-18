@@ -4,8 +4,8 @@ export const invitation = {
   names: {
     display: 'Aritra & Sudipta', monogram: 'A & S', bengali: 'অরিত্র রায় ও সুদীপ্তা মাঝি',
     people: [
-      { first: 'Aritra', full: 'Aritra Roy', nick: 'Abhi', photo: null as Photo | null },
-      { first: 'Sudipta', full: 'Sudipta Majhi', nick: 'Rumpi', photo: null as Photo | null },
+      { first: 'Aritra', full: 'Aritra Roy', nick: 'Abhi', photo: { src: '/images/aritra.webp', alt: '' } as Photo | null },
+      { first: 'Sudipta', full: 'Sudipta Majhi', nick: 'Rumpi', photo: { src: '/images/sudipta.webp', alt: '' } as Photo | null },
     ],
   },
   event: {
@@ -36,13 +36,13 @@ export const invitation = {
     lavender: '#DDD1E9', gold: '#B59A70', ink: '#59443C', muted: '#92796D', border: '#DED3C4',
   },
   media: {
-    couple: { src: '/images/couple.webp', alt: 'Full-length illustration of Aritra and Sudipta in engagement attire', position: 'center' } as Photo | null,
+    couple: { src: '/images/evening.webp', alt: 'Aritra and Sudipta standing together under pink flowers', position: 'center' } as Photo | null,
     gallery: [] as Photo[],
     audio: '/audio/engagement-theme.wav',
     corner: '/images/corner.webp', bottom: '/images/bottom.webp', divider: '/images/divider.webp',
     branch: '/images/branch.webp', seal: '/images/seal.webp', envelope: '/images/envelope.webp',
     flap: '/images/flap.webp', pocket: '/images/pocket.webp', rings: '/images/rings.webp',
-    alpana: '/images/alpana.svg',
+    closingPortrait: '/images/engaged.webp',
   },
   features: {
     envelopeOpening: true, scratchDateReveal: true, countdown: true, backgroundMusic: true,
