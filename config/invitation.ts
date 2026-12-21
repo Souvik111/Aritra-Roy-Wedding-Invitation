@@ -42,7 +42,7 @@ export const invitation = {
     corner: '/images/corner.webp', bottom: '/images/bottom.webp', divider: '/images/divider.webp',
     branch: '/images/branch.webp', seal: '/images/ari-rumpi-seal.webp',
     flap: '/images/flap.webp', pocket: '/images/pocket.webp', rings: '/images/rings.webp',
-    closingPortrait: '/images/engaged.webp',
+    closingPortrait: '/images/glowing-heart.png',
   },
   features: {
     envelopeOpening: true, scratchDateReveal: true, countdown: true, backgroundMusic: true,
